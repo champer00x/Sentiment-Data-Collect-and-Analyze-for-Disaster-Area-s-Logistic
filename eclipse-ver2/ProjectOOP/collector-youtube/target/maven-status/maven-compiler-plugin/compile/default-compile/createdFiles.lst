@@ -1,0 +1,3 @@
+com\collector\youtube\YoutubeTest.class
+com\collector\youtube\YoutubeCollector.class
+com\collector\youtube\YoutubeCommentFetcher.class

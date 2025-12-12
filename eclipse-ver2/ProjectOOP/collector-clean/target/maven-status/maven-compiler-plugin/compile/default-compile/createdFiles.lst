@@ -1,0 +1,8 @@
+com\project\preprocessing\ApiRequest.class
+com\project\preprocessing\LocalAdvancedPreprocessorAdapter.class
+com\project\preprocessing\ApiPreprocessorAdapter.class
+com\project\preprocessing\TestCleaner.class
+com\project\preprocessing\IPreprocessor.class
+com\project\preprocessing\ApiResponse.class
+com\project\preprocessing\SimplePreprocessor.class
+com\project\preprocessing\AdvancedPreprocessor.class
