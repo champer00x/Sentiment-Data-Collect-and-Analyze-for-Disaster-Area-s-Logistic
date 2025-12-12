@@ -1,0 +1,12 @@
+**/target/
+**/*.class
+**/.classpath
+**/.project
+**/.settings/
+
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+*.log
+.DS_Store

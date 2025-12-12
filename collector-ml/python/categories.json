@@ -1,0 +1,108 @@
+{
+  "housing": [
+    "nhà ở", "chỗ ở", "trú ẩn", "lều bạt", "mái che", "nhà tạm", "nơi trú ngụ",
+    "nhà sập", "nhà hư hại", "nhà bị phá hủy", "xây dựng nhà", "sửa chữa nhà",
+    "thiếu chỗ ở", "không có nơi ở", "mất nhà cửa", "cần nơi trú ẩn", "tái định cư",
+    "shelter", "temporary housing", "tent", "emergency shelter", "rebuild house",
+    "homeless", "housing support", "roof repair", "damaged house", "relocation"
+  ],
+  "transportation": [
+    "vận chuyển", "giao thông", "đường xá", "cầu đường", "phương tiện", "xe cộ",
+    "di chuyển hàng hóa", "tắc đường", "đường ngập", "đường hư hỏng", "sửa cầu",
+    "cần phương tiện", "giao hàng", "chuyển phát", "logistics", "vận tải", "phân phối",
+    "transportation", "road", "bridge", "vehicle", "delivery", "shipping",
+    "transport goods", "traffic", "highway", "truck", "cargo", "distribution", "supply chain"
+  ],
+  "food": [
+    "lương thực", "thực phẩm", "đồ ăn", "gạo", "mì tôm", "mì gói", "thức ăn khô",
+    "hỗ trợ thực phẩm", "thiếu ăn", "đói", "cần lương thực", "phân phát thực phẩm",
+    "gạo cứu trợ", "bánh mì", "nước ngọt", "đồ ăn đóng hộp", "bữa ăn", "dinh dưỡng",
+    "food", "rice", "instant noodles", "meal", "hunger", "food supply",
+    "emergency food", "nutrition", "canned food", "dry food", "bread", "sugar", "malnutrition"
+  ],
+  "medical": [
+    "y tế", "thuốc men", "bác sĩ", "y tá", "điều dưỡng", "trạm y tế", "bệnh viện",
+    "cấp cứu", "khám bệnh", "sức khỏe", "điều trị", "thuốc kháng sinh", "băng gạc",
+    "thiết bị y tế", "vật tư y tế", "vaccine", "thuốc giảm đau", "dụng cụ y tế",
+    "bệnh dịch", "phòng bệnh", "chăm sóc sức khỏe",
+    "medical", "medicine", "doctor", "nurse", "health", "clinic", "emergency",
+    "hospital", "treatment", "antibiotics", "bandage", "medical equipment",
+    "healthcare", "first aid", "patient care", "medical supplies", "disease prevention"
+  ],
+  "cash": [
+    "tiền", "tiền mặt", "tiền hỗ trợ", "trợ cấp", "hỗ trợ tài chính", "cứu trợ tiền",
+    "chuyển khoản", "nhận tiền", "cần tiền", "thiếu tiền", "tài chính khẩn cấp",
+    "tiền cứu trợ", "quỹ hỗ trợ", "viện trợ tài chính", "hỗ trợ sinh kế",
+    "cash", "money", "financial aid", "transfer", "donation", "fund",
+    "emergency cash", "financial support", "subsidy", "relief fund", "payment", "livelihood support"
+  ],
+  "clothing": [
+    "quần áo", "áo quần", "đồ mặc", "áo mưa", "giày dép", "dép", "quần",
+    "áo ấm", "chăn màn", "quần áo cũ", "đồ đạc cá nhân", "quần áo trẻ em",
+    "clothes", "clothing", "raincoat", "shoes", "sandals", "warm clothes",
+    "blanket", "personal items", "children clothes", "jacket", "pants"
+  ],
+  "water": [
+    "nước", "nước sạch", "nước uống", "bình nước", "bể nước", "nước ngọt",
+    "thiếu nước", "cần nước", "nước sinh hoạt", "lọc nước", "máy lọc nước",
+    "cấp nước", "hệ thống nước", "nước an toàn", "vệ sinh nước",
+    "water", "clean water", "drinking water", "water bottle", "water tank",
+    "water supply", "safe water", "water purification", "water shortage", "sanitation"
+  ],
+  "education": [
+    "giáo dục", "sách vở", "học tập", "trường học", "lớp học", "giáo viên",
+    "học sinh", "dụng cụ học tập", "sách giáo khoa", "bút viết", "tập vở",
+    "hỗ trợ học tập", "học bổng", "đồ dùng học tập", "giáo dục khẩn cấp",
+    "education", "books", "school", "classroom", "teacher", "student",
+    "learning materials", "textbook", "stationery", "scholarship", "study supplies", "emergency education"
+  ],
+  "sanitation": [
+    "vệ sinh", "nhà vệ sinh", "toilet", "vệ sinh môi trường", "xử lý rác",
+    "thu gom rác", "vệ sinh cá nhân", "xà phòng", "khử trùng", "vệ sinh tay",
+    "cống rãnh", "thoát nước", "vệ sinh công cộng", "phòng dịch",
+    "sanitation", "hygiene", "toilet", "waste management", "garbage collection",
+    "personal hygiene", "soap", "disinfection", "hand washing", "drainage",
+    "public sanitation", "disease prevention", "cleaning supplies"
+  ],
+  "energy": [
+    "điện", "năng lượng", "máy phát điện", "pin", "đèn pin", "đèn khẩn cấp",
+    "sạc điện thoại", "năng lượng mặt trời", "xăng dầu", "nhiên liệu",
+    "electricity", "energy", "generator", "battery", "flashlight", "emergency light",
+    "phone charger", "solar power", "fuel", "gasoline", "power supply"
+  ],
+  "communication": [
+    "thông tin liên lạc", "điện thoại", "internet", "radio", "truyền thông",
+    "cảnh báo thiên tai", "thông tin khẩn cấp", "kết nối", "mạng di động",
+    "communication", "phone", "internet", "radio", "information",
+    "disaster warning", "emergency information", "connectivity", "mobile network",
+    "contact tracing", "information dissemination"
+  ],
+  "protection": [
+    "bảo vệ", "an ninh", "an toàn", "phòng chống bạo lực", "bảo vệ trẻ em",
+    "bảo vệ phụ nữ", "cứu hộ", "sơ tán", "an toàn cá nhân",
+    "protection", "security", "safety", "violence prevention", "child protection",
+    "women protection", "rescue", "evacuation", "personal safety",
+    "safeguarding", "protection services"
+  ],
+  "psychosocial": [
+    "tâm lý xã hội", "hỗ trợ tinh thần", "tâm lý", "căng thẳng", "chấn thương tâm lý",
+    "tư vấn", "hỗ trợ tâm lý", "sức khỏe tinh thần", "phục hồi tâm lý",
+    "psychosocial", "mental health", "psychological support", "stress", "trauma",
+    "counseling", "mental support", "psychological recovery", "emotional support",
+    "mental wellbeing", "trauma care"
+  ],
+  "shelter_nfi": [
+    "vật dụng thiết yếu", "đồ dùng gia đình", "nồi niêu", "bếp gas", "chiếu nệm",
+    "gối", "màn tuyn", "đồ dùng sinh hoạt", "bộ dụng cụ nhà bếp",
+    "non-food items", "household items", "cooking pot", "gas stove", "mattress",
+    "pillow", "mosquito net", "daily necessities", "kitchen set", "NFI",
+    "essential items", "shelter materials", "tarpaulin"
+  ],
+  "wash": [
+    "nước vệ sinh và môi trường", "WASH", "nước sạch và vệ sinh", "hệ thống thoát nước",
+    "xử lý nước thải", "khử trùng nước", "vệ sinh môi trường sống",
+    "water sanitation hygiene", "WASH program", "clean water and sanitation",
+    "sewage system", "wastewater treatment", "water disinfection",
+    "environmental sanitation", "hygiene promotion"
+  ]
+}
