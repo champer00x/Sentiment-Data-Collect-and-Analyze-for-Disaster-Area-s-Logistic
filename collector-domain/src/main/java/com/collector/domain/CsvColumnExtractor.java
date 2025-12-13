@@ -4,6 +4,7 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class CsvColumnExtractor {
 
@@ -54,8 +55,8 @@ public class CsvColumnExtractor {
 
     // Ví dụ chạy nhanh từ main
     public static void main(String[] args) throws IOException {
-        Path csv = Path.of("C:\\Users\\ADMIN\\eclipse-ver2\\ProjectOOP\\collector-youtube\\youtube-output.csv");    // đường dẫn file CSV
-        Path txt = Path.of("data/output_colC.txt"); // file TXT muốn tạo
+        Path csv = Paths.get("C:\\Users\\ADMIN\\eclipse-ver2\\ProjectOOP\\collector-youtube\\youtube-output.csv");    // đường dẫn file CSV
+        Path txt = Paths.get("data/output_colC.txt"); // file TXT muốn tạo
 
         // cột C = index 2 (A=0, B=1, C=2), giả sử CSV có header
         extractColumnToTxt(csv, txt, 4, true);

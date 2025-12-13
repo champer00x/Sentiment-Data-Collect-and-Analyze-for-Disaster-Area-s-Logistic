@@ -8,6 +8,9 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
 
 <StackPane fx:id="rootPane" prefHeight="600.0" prefWidth="900.0" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.collector.UI.MainController">
 
@@ -16,7 +19,7 @@
          <children>
             <ImageView fx:id="homeImage" fitHeight="603.0" fitWidth="2000.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="CENTER">
                <image>
-                  <Image url="@../../../../Downloads/istockphoto-1340644354-170667a.jpg" />
+                  <Image url="@image/istockphoto-1340644354-170667a.jpg" />
                </image>
             </ImageView>
             <Label prefHeight="128.0" prefWidth="437.0" styleClass="app-title" text="Disaster Analysis Application" StackPane.alignment="TOP_CENTER">
@@ -36,7 +39,7 @@
                     <children>
                   <ImageView fitHeight="60.0" fitWidth="51.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../Downloads/list.png" />
+                        <Image url="@image/list.png" />
                      </image>
                   </ImageView>
                         <Label prefHeight="38.0" prefWidth="99.0" text="Menu">
@@ -51,7 +54,7 @@
                     <children>
                   <ImageView fitHeight="63.0" fitWidth="57.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../Downloads/home-icon-silhouette.png" />
+                        <Image url="@image/home-icon-silhouette.png" />
                      </image>
                   </ImageView>
                         <Button mnemonicParsing="false" onAction="#openHome" styleClass="menu-button" text="Home">
@@ -66,7 +69,7 @@
                     <children>
                   <ImageView fitHeight="63.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../Downloads/data.png" />
+                        <Image url="@image/data.png" />
                      </image>
                   </ImageView>
                         <Button fx:id="btnCrawl" mnemonicParsing="false" onAction="#openCrawl" styleClass="menu-button" text="Crawl data">
@@ -80,7 +83,7 @@
                     <children>
                   <ImageView fitHeight="65.0" fitWidth="58.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../../Downloads/monitor.png" />
+                        <Image url="@image/monitor.png" />
                      </image>
                   </ImageView>
                         <Button fx:id="m" mnemonicParsing="false" onAction="#openDataAnalysis" prefHeight="68.0" prefWidth="198.0" styleClass="menu-button" text="Data Analysis">
@@ -90,19 +93,7 @@
                     </children>
                 </HBox>
 
-                <HBox prefHeight="100.0" prefWidth="200.0">
-                    <children>
-                  <ImageView fitHeight="62.0" fitWidth="73.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../../../../Downloads/result.png" />
-                     </image>
-                  </ImageView>
-                        <Button mnemonicParsing="false" prefHeight="68.0" prefWidth="126.0" styleClass="menu-button" text="Result">
-                     <font>
-                        <Font size="35.0" />
-                     </font></Button>
-                    </children>
-                </HBox>
+                
             </children>
          <StackPane.margin>
             <Insets />

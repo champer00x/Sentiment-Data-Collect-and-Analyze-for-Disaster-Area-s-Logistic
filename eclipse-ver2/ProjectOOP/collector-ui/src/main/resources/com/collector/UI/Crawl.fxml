@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane fx:id="crawlRoot" prefHeight="750.0" prefWidth="1350.0" stylesheets="@css/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.collector.UI.CrawlController">
+
+    <!-- ====== TOP TITLE ====== -->
+    <top>
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="25.0" left="40.0" bottom="20.0"/>
+            </padding>
+            <children>
+                <Label text="Information about real-time weather" styleClass="crawl-title"/>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- ====== CENTER CONTENT ====== -->
+    <center>
+        <HBox spacing="30.0">
+
+            <!-- ====== LEFT: WEBVIEW ====== -->
+            <VBox spacing="10.0" HBox.hgrow="NEVER">
+                <padding>
+                    <Insets top="5.0"/>
+                </padding>
+                <children>
+                    <WebView fx:id="webView" prefHeight="430.0" prefWidth="650.0"/>
+                </children>
+            </VBox>
+
+            <!-- ====== RIGHT: FORM ====== -->
+            <VBox spacing="14.0" HBox.hgrow="ALWAYS" prefWidth="620.0">
+                <padding>
+                    <Insets top="5.0" right="90.0"/>
+                </padding>
+                <children>
+
+                    <!-- SECTION TITLE -->
+                    <Label text="Project / Disaster information" styleClass="crawl-section-title"/>
+
+                    <!-- Project name -->
+                    <VBox spacing="5.0">
+                        <children>
+                            <Label text="Project / Disaster name:" styleClass="crawl-label"/>
+                            <TextField fx:id="txtProjectName" promptText="e.g. Storm Yagi" styleClass="crawl-input"/>
+                        </children>
+                    </VBox>
+
+                    <!-- Disaster type -->
+                    <VBox spacing="5.0">
+                        <children>
+                            <Label text="Disaster type:" styleClass="crawl-label"/>
+                            <ComboBox fx:id="cbDisasterType" promptText="Select type" styleClass="crawl-input"/>
+                        </children>
+                    </VBox>
+
+                    <!-- Region / Area -->
+                    <VBox spacing="5.0">
+                        <children>
+                            <Label text="Region / Area:" styleClass="crawl-label"/>
+                            <TextField fx:id="txtRegion" promptText="e.g. Central Vietnam, Hanoi..." styleClass="crawl-input"/>
+                        </children>
+                    </VBox>
+
+                    <!-- Keywords -->
+                    <VBox spacing="5.0">
+                        <children>
+                            <Label text="Keywords / Hashtags:" styleClass="crawl-label"/>
+                            <TextField fx:id="txtKeywords" promptText="#stormYagi, flood, evacuation..." styleClass="crawl-input"/>
+                        </children>
+                    </VBox>
+
+                    <!-- Sources -->
+                    <VBox spacing="5.0">
+                        <children>
+                            <Label text="Data sources:" styleClass="crawl-label"/>
+
+                            <CheckBox fx:id="cbYoutube" text="YouTube" styleClass="crawl-check"/>
+                            <CheckBox fx:id="cbReddit" text="Reddit" styleClass="crawl-check"/>
+
+                            <HBox spacing="5.0">
+                                <children>
+                                    <CheckBox fx:id="cbOthers" text="Others" styleClass="crawl-check"/>
+                                    <TextField fx:id="txtOtherSource" promptText="Enter website" visible="false" managed="false" styleClass="crawl-input"/>
+                                </children>
+                            </HBox>
+                        </children>
+                    </VBox>
+                    <Label fx:id="statusLabel" text="Status..." />
+
+
+
+                    <!-- Time window -->
+                    <VBox spacing="5.0">
+                        <children>
+                            <Label text="Time window:" styleClass="crawl-label"/>
+
+                            <HBox spacing="10.0">
+                                <children>
+                                    <Label text="From:" styleClass="crawl-label-small"/>
+                                    <DatePicker fx:id="dpFrom" styleClass="crawl-input"/>
+                                </children>
+                            </HBox>
+
+                            <HBox spacing="10.0">
+                                <children>
+                                    <Label text="To:" styleClass="crawl-label-small"/>
+                                    <DatePicker fx:id="dpTo" styleClass="crawl-input"/>
+                                </children>
+                            </HBox>
+                        </children>
+                    </VBox>
+
+                    <!-- Notes -->
+                    
+                    <VBox spacing="5.0">
+                        <children>
+                            <Label text="Notes / Description:" styleClass="crawl-label"/>
+                            <TextArea fx:id="txtNotes" promptText="Any additional description about the event, data collection strategy..." prefRowCount="3" wrapText="true" styleClass="crawl-area"/>
+                        </children>
+                    </VBox>
+
+                    <!-- Đẩy nút xuống đáy -->
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <!-- Buttons -->
+                    <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                        <children>
+                            <Button fx:id="btnCancel"
+        text="Cancel"
+        styleClass="crawl-btn-secondary"
+        onAction="#onCancelClick"/>
+
+                            <Button fx:id="btnFetch"
+        text="Fetch data"
+        styleClass="crawl-btn-primary"
+        onAction="#onFetchClick"/>
+
+                        </children>
+                    </HBox>
+
+                </children>
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

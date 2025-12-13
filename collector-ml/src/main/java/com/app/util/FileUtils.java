@@ -20,22 +20,17 @@ public final class FileUtils {
      * Searches upward from current directory until finding python/, src/, and pom.xml
      */
     public static String findProjectRoot() {
-        String userDir = System.getProperty("user.dir");
-        File current = new File(userDir);
-        
-        while (current != null) {
-            File pythonDir = new File(current, "python");
-            File srcDir = new File(current, "src");
-            File pomFile = new File(current, "pom.xml");
-            
-            if (pythonDir.exists() && srcDir.exists() && pomFile.exists()) {
-                return current.getAbsolutePath();
-            }
-            current = current.getParentFile();
+        Path p = Paths.get(System.getProperty("user.dir")).toAbsolutePath();
+
+        // đi lên tới khi gặp pom.xml của multi-module root
+        while (p != null && !Files.exists(p.resolve("pom.xml"))) {
+            p = p.getParent();
         }
-        
-        return userDir;
+
+        // fallback nếu không tìm thấy
+        return (p != null) ? p.toString() : Paths.get(System.getProperty("user.dir")).toAbsolutePath().toString();
     }
+
 
     /**
      * Resolve a path relative to the project root.

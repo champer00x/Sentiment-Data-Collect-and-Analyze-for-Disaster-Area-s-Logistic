@@ -188,12 +188,76 @@ public class MainController implements Initializable {
         crawlSubmenu.setManaged(show);
     }
  // ====== NÚT DATA ANALYSIS ======
+   
+    
     @FXML
     private void openDataAnalysis() {
         System.out.println("[MainController] openDataAnalysis()");
-        showInContent("data_analysis.fxml"); // nhớ tên file FXML giống y hệt
+
+        String root = resolveProjectRootFromThisClass();
+        System.out.println(">>> projectRoot(UI) = " + root);
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("app.fxml"));
+
+            loader.setControllerFactory(type -> {
+                try {
+                    Object controller = type.getDeclaredConstructor().newInstance();
+                    if (controller instanceof DataAnalysisController) {
+                        ((DataAnalysisController) controller).setProjectRoot(root);
+                    }
+                    return controller;
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            });
+
+            Parent view = loader.load();
+            contentPane.getChildren().setAll(view);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
-    // ====== NÚT FETCH DATA TỪ MENU CHÍNH ======
+
+    private String resolveProjectRootFromThisClass() {
+        try {
+            java.net.URI uri = MainController.class
+                    .getProtectionDomain()
+                    .getCodeSource()
+                    .getLocation()
+                    .toURI();
+
+            java.nio.file.Path p = java.nio.file.Paths.get(uri).toAbsolutePath();
+
+            while (p != null) {
+                java.nio.file.Path pom = p.resolve("pom.xml");
+                if (java.nio.file.Files.exists(pom)) {
+                	String xml = new String(java.nio.file.Files.readAllBytes(pom), java.nio.charset.StandardCharsets.UTF_8);
+
+
+                    // root multi-module thường có <modules> hoặc <packaging>pom</packaging>
+                    boolean isAggregator =
+                            xml.contains("<modules>") ||
+                            xml.contains("<packaging>pom</packaging>");
+
+                    if (isAggregator) {
+                        return p.toString(); // ✅ đây mới là ProjectOOP
+                    }
+                }
+                p = p.getParent();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return java.nio.file.Paths.get(System.getProperty("user.dir"))
+                .toAbsolutePath().toString();
+    }
+
+
+
+	// ====== NÚT FETCH DATA TỪ MENU CHÍNH ======
     @FXML
     private void openCrawlAndFetch() {
         System.out.println("[MainController] openCrawlAndFetch()");

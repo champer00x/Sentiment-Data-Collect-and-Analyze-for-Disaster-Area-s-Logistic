@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.app.Controller">
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.collector.UI.DataAnalysisController">
     
     <!-- CENTER: Main content -->
     <center>
@@ -126,6 +126,8 @@
             </Tab>
             
             <!-- Tab 3: Charts -->
+            
+
             <Tab text="Charts">
                 <VBox style="-fx-padding: 20;" spacing="15">
                     

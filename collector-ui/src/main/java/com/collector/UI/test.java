@@ -58,7 +58,7 @@ public class test extends Application {
 
         // style some controls via inline css (simple)
         btnCollect.setStyle("-fx-background-color: #4e8cff; -fx-text-fill: white; -fx-background-radius: 8;");
-        cbDisaster.setStyle("-fx-background-radius: 6;");
+        cbDisaster.setStyle("-fx-background-rmadius: 6;");
         txtKeywords.setStyle("-fx-background-radius: 6;");
 
         // ---------- CENTER: TabPane ----------

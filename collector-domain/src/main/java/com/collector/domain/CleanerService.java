@@ -46,7 +46,7 @@ public class CleanerService {
 
         try (
                 CSVReader reader = new CSVReader(
-                        new FileReader(inputCsv.toFile(), StandardCharsets.UTF_8)
+                        new FileReader(inputCsv.toFile())
                 );
                 BufferedWriter writer = Files.newBufferedWriter(
                         output,

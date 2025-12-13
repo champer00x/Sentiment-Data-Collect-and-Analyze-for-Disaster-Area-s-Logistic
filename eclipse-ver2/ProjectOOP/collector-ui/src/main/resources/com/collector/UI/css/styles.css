@@ -1,0 +1,86 @@
+.root {
+    -fx-font-family: "Inter", "Helvetica", "Arial", sans-serif;
+}
+
+.tab-pane {
+    -fx-tab-min-width: 140;
+    -fx-tab-max-width: 220;
+}
+
+.filter-bar > * {
+    -fx-font-size: 12px;
+}
+
+.summary-cards {
+    -fx-padding: 8 0 0 0;
+}
+
+.summary-card {
+    -fx-background-color: #f4f6f8;
+    -fx-border-color: #dfe3e8;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 18;
+    -fx-min-width: 150;
+}
+
+.summary-card.positive {
+    -fx-background-color: #e6f5ec;
+    -fx-border-color: #c9ebd6;
+}
+
+.summary-card.neutral {
+    -fx-background-color: #f5f5f5;
+    -fx-border-color: #e0e0e0;
+}
+
+.summary-card.negative {
+    -fx-background-color: #fdecea;
+    -fx-border-color: #f8c8c0;
+}
+
+.summary-title {
+    -fx-text-fill: #6b7785;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.summary-value {
+    -fx-text-fill: #1f2933;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.results-table {
+    -fx-border-color: #e0e6ef;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.results-table .column-header-background {
+    -fx-background-color: linear-gradient(to bottom, #f8fafc, #e8edf5);
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fafafa;
+}
+
+.table-cell-text {
+    -fx-fill: #1f2933;
+    -fx-font-size: 12px;
+}
+
+.button {
+    -fx-background-radius: 6;
+    -fx-padding: 8 18;
+}
+
+.button:default {
+    -fx-background-color: #2ecc71;
+    -fx-text-fill: white;
+}
+
+#chartContainer {
+    -fx-padding: 10;
+    -fx-background-color: #ffffff;
+}

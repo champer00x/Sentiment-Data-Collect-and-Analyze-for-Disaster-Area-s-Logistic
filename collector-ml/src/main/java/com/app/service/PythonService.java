@@ -46,6 +46,7 @@ public class PythonService {
     public boolean runAnalysis(String inputCsv, String outputCsv, String textColumn, 
                                BiConsumer<Integer, String> progressCallback,
                                java.util.function.Consumer<String> logCallback) {
+    	
         try {
             logInfo("Starting model analysis...");
             logInfo("   Input:  " + inputCsv);
@@ -56,19 +57,29 @@ public class PythonService {
                 logCallback.accept("📂 Input: " + inputCsv);
             }
             
-            // Use fixed runner script with command line arguments (no temp file needed)
-            String scriptPath = Paths.get(projectRoot, "python", "run_model.py").toString();
-            
-            // Build and start process with arguments
+            Path pyDir = Paths.get(projectRoot, "collector-ml", "python");
+            String scriptPath = pyDir.resolve("run_model.py").toString();
+
             ProcessBuilder pb = new ProcessBuilder(
-                pythonCmd, 
+                pythonCmd,
                 scriptPath,
                 inputCsv,
                 outputCsv,
                 "--text-column", textColumn
             );
-            pb.directory(new File(projectRoot));
+
+            pb.directory(pyDir.toFile());       
             pb.redirectErrorStream(true);
+            System.out.println(">>> scriptPath = " + scriptPath);
+            System.out.println(">>> workDir    = " + pb.directory());
+            System.out.println(">>> cmd        = " + pb.command());
+            System.out.println(">>> PythonService loaded from = " +
+                    this.getClass().getProtectionDomain().getCodeSource().getLocation());
+
+
+
+
+
             
             Process process = pb.start();
             setCurrentProcess(process);
