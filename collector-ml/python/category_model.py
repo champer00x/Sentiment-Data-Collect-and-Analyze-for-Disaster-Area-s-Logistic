@@ -95,7 +95,7 @@ def classify_category_relevant(text, embed_model, category_embeddings, threshold
             # Mean similarity with category centroid
             mean_sim = util.cos_sim(text_vec, emb_dict['mean'])[0].item()
             # Optimized hybrid: prioritize mean for broader context
-            hybrid_score = 0.35 * max_sim + 0.65 * mean_sim
+            hybrid_score = 0.9 * max_sim + 0.1 * mean_sim
         else:
             hybrid_score = max_sim
             
@@ -167,7 +167,7 @@ def batch_classify_category_relevant(text_list, embed_model, category_embeddings
             
             if use_hybrid:
                 mean_sim = util.cos_sim(text_vec, emb_dict['mean'])[0].item()
-                hybrid_score = 0.35 * max_sim + 0.65 * mean_sim
+                hybrid_score = 0.9 * max_sim + 0.1 * mean_sim
             else:
                 hybrid_score = max_sim
                 
