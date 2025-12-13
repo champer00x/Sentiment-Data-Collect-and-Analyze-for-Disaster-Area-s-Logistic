@@ -158,30 +158,39 @@ public final class CSVParser {
     // ==================== Private Helper Methods ====================
 
     private static ColumnIndices detectColumnIndices(String headerLine) {
-        String[] headers = headerLine.split(CSV_SPLIT_REGEX);
         ColumnIndices indices = new ColumnIndices();
-        
+
+        String[] headers = headerLine.toLowerCase().split(",");
+
         for (int i = 0; i < headers.length; i++) {
-            String h = cleanField(headers[i]).toLowerCase().trim();
-            
-            if (indices.dateIndex < 0 && matchesAnyPattern(h, AppConstants.DATE_COLUMN_PATTERNS)) {
+            String h = headers[i].trim();
+
+            if (h.equals("date") || h.equals("created_at")) {
                 indices.dateIndex = i;
-            } else if (matchesAnyPattern(h, AppConstants.TEXT_COLUMN_PATTERNS)) {
-                // Prefer 'cleaned_body' over 'body'
-                if (!h.equals("body") || indices.textIndex < 0) {
-                    indices.textIndex = i;
-                }
-            } else if (indices.keywordIndex < 0 && matchesAnyPattern(h, AppConstants.KEYWORD_COLUMN_PATTERNS)) {
+            } 
+            else if (h.equals("cleaned_body") || h.equals("text")) {
+                indices.cleanedBodyIndex = i;
+            } 
+            else if (h.equals("keyword")) {
                 indices.keywordIndex = i;
-            } else if (indices.sentimentIndex < 0 && matchesAnyPattern(h, AppConstants.SENTIMENT_COLUMN_PATTERNS)) {
+            } 
+            else if (h.equals("sentiment")) {
                 indices.sentimentIndex = i;
-            } else if (indices.categoryIndex < 0 && matchesAnyPattern(h, AppConstants.CATEGORY_COLUMN_PATTERNS)) {
+            } 
+            else if (h.equals("category")) {
                 indices.categoryIndex = i;
             }
         }
-        
+
+        // ✅ xác định đây có phải output của ML không
+        indices.isMlOutput =
+                indices.cleanedBodyIndex != -1 &&
+                indices.sentimentIndex   != -1 &&
+                indices.categoryIndex    != -1;
+
         return indices;
     }
+
 
     private static boolean matchesAnyPattern(String header, String[] patterns) {
         for (String pattern : patterns) {
@@ -193,25 +202,36 @@ public final class CSVParser {
     }
 
     private static DataRow parseLine(String line, ColumnIndices indices) {
-        if (line == null || line.trim().isEmpty()) {
-            return null;
-        }
-        
-        // Use proper CSV parsing instead of regex
+        if (line == null || line.trim().isEmpty()) return null;
+
         List<String> parts = parseCSVLine(line);
-        
-        if (parts.isEmpty()) {
-            return null;
+        if (parts.isEmpty()) return null;
+        if (indices.isMlOutput) {
+            String body = getField(parts, indices.cleanedBodyIndex);
+            String sent = getField(parts, indices.sentimentIndex);
+            String cate = getField(parts, indices.categoryIndex);
+
+            if (sent == null || sent.trim().isEmpty()) sent = "Neutral";
+            if (cate == null || cate.trim().isEmpty()) cate = "Other";
+
+            return new DataRow(
+                null,   // date: ML output không có
+                body,   // cleaned_body
+                "",     // keyword: ML output không có
+                sent,
+                cate
+            );
         }
-        
         return DataRow.builder()
             .date(getField(parts, indices.dateIndex))
-            .cleanedBody(getField(parts, indices.textIndex))
+            .cleanedBody(getField(parts, indices.textIndex)) // nếu schema cũ dùng textIndex
             .keyword(getField(parts, indices.keywordIndex))
             .sentiment(getField(parts, indices.sentimentIndex))
             .category(getField(parts, indices.categoryIndex))
             .build();
     }
+
+    
     
     /**
      * Properly parse a CSV line handling quoted fields
@@ -295,15 +315,37 @@ public final class CSVParser {
         
         return field;
     }
+    private static List<String> splitCSV(String line) {
+        List<String> result = new ArrayList<>();
+        if (line == null) return result;
+
+        StringBuilder current = new StringBuilder();
+        boolean inQuotes = false;
+
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+
+            if (c == '"') inQuotes = !inQuotes;
+            else if (c == ',' && !inQuotes) {
+                result.add(current.toString().trim());
+                current.setLength(0);
+            } else current.append(c);
+        }
+        result.add(current.toString().trim());
+        return result;
+    }
+
 
     /**
      * Helper class to hold column indices
      */
-    private static class ColumnIndices {
-        int dateIndex = -1;
+    static class ColumnIndices {
+        int cleanedBodyIndex=-1;
+		int dateIndex = -1;
         int textIndex = -1;
         int keywordIndex = -1;
         int sentimentIndex = -1;
         int categoryIndex = -1;
+        boolean isMlOutput = false;
     }
 }

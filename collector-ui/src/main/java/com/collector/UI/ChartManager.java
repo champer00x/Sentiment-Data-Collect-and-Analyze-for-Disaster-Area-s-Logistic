@@ -139,13 +139,7 @@ public class ChartManager {
             showChart(categoryPieChart);
             break;
 
-        case AppConstants.CHART_SENTIMENT_TIME:
-            showChart(sentimentTimeChart);
-            break;
-
-        case AppConstants.CHART_CATEGORY_TIME:
-            showChart(categoryTimeChart);
-            break;
+        
 
         default:
             showChart(sentimentPieChart);

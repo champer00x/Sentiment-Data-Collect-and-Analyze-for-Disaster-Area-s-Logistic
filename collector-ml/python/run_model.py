@@ -18,7 +18,7 @@ def main():
     parser.add_argument('output_csv', help='Path to output CSV file')
     parser.add_argument('--text-column', default='cleaned_body', 
                         help='Column name containing text to analyze (default: cleaned_body)')
-    parser.add_argument('--category-file', default='python/categories.json',
+    parser.add_argument('--category-file', default='categories.json',
                         help='Path to categories.json file')
     
     args = parser.parse_args()

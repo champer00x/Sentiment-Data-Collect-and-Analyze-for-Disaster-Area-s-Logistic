@@ -46,13 +46,13 @@ public final class AppConstants {
     // ==================== Chart Types ====================
     public static final String CHART_PIE = "Sentiment Overview (Pie)";
     public static final String CHART_CATEGORY_BAR = "Category Mentions (Bar)";
-    public static final String CHART_SENTIMENT_TIME = "Sentiment Overtime (Line)";
+    
     public static final String CHART_SENTIMENT_BAR = "Sentiment Distribution (Bar)";
     public static final String CHART_CATEGORY_PIE = "Category Distribution (Pie)";
-    public static final String CHART_CATEGORY_TIME = "Category Overtime (Line)";
+    
     
     public static final String[] CHART_TYPES = {
-        CHART_PIE, CHART_SENTIMENT_BAR, CHART_CATEGORY_BAR, CHART_CATEGORY_PIE, CHART_SENTIMENT_TIME, CHART_CATEGORY_TIME
+        CHART_PIE, CHART_SENTIMENT_BAR, CHART_CATEGORY_BAR, CHART_CATEGORY_PIE, 
     };
     
     // ==================== Sentiment Labels ====================

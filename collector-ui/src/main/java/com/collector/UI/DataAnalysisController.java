@@ -185,7 +185,6 @@ public class DataAnalysisController {
     }
     
     private void setupEventSubscriptions() {
-        // Subscribe to analysis events
         eventBus.subscribe(EventType.ANALYSIS_STARTED, data -> {
             Platform.runLater(() -> {
                 setUIEnabled(false);
@@ -199,22 +198,8 @@ public class DataAnalysisController {
             });
         });
         
-        eventBus.subscribe(EventType.ANALYSIS_COMPLETED, data -> {
-            System.out.println("📥 ANALYSIS_COMPLETED event received, data type: " +
-                (data != null ? data.getClass().getName() : "null"));
-
-            if (data instanceof java.util.List<?>) {
-                @SuppressWarnings("unchecked")
-                final java.util.List<DataRow> rows = (java.util.List<DataRow>) data;
-
-                Platform.runLater(new Runnable() {
-                    @Override
-                    public void run() {
-                        onAnalysisCompleted(rows);
-                    }
-                });
-            }
-        });
+        
+                
 
         
         eventBus.subscribe(EventType.ANALYSIS_COMPLETED, data -> {
@@ -281,25 +266,32 @@ public class DataAnalysisController {
     }
     
     private void setupTableColumns() {
-        dateColumn.setCellValueFactory(cd -> 
-            new SimpleStringProperty(cd.getValue().getFormattedDate()));
-        textColumn.setCellValueFactory(cd -> 
+
+        // ✅ output.csv chỉ có cleaned_body, sentiment, category
+        // => Ẩn Date + Keyword để khỏi lệch cột
+        dateColumn.setVisible(false);
+        
+
+        keywordColumn.setVisible(false);
+        
+
+        // Giữ lại 3 cột chính
+        textColumn.setCellValueFactory(cd ->
             new SimpleStringProperty(cd.getValue().getCleanedBody()));
-        keywordColumn.setCellValueFactory(cd -> 
-            new SimpleStringProperty(cd.getValue().getKeyword()));
-        sentimentColumn.setCellValueFactory(cd -> 
+
+        sentimentColumn.setCellValueFactory(cd ->
             new SimpleStringProperty(cd.getValue().getSentiment()));
-        categoryColumn.setCellValueFactory(cd -> 
+
+        categoryColumn.setCellValueFactory(cd ->
             new SimpleStringProperty(cd.getValue().getCategory()));
-        
+
+        // Nếu muốn, vẫn có thể giữ style factories
         resultsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-        
-        // Apply styled cell factories
         textColumn.setCellFactory(col -> UIHelper.createLeftWrappingCell());
-        keywordColumn.setCellFactory(col -> UIHelper.createLeftWrappingCell());
         sentimentColumn.setCellFactory(col -> UIHelper.createSentimentCell());
         categoryColumn.setCellFactory(col -> UIHelper.createCategoryCell());
     }
+
     
     private void setupChartComboBox() {
         chartTypeCombo.getItems().addAll(ChartManager.getChartTypes());
@@ -372,42 +364,65 @@ public class DataAnalysisController {
     
     private void onAnalysisCompleted(List<DataRow> results) {
         System.out.println("🎯 onAnalysisCompleted called with " + results.size() + " results");
-        
-        // Filter out rows without valid data (no text, sentiment, or category)
+
+        // --- DEBUG: in 3 dòng đầu xem DataRow đang có gì ---
+        System.out.println("🎯 onAnalysisCompleted called with " + results.size() + " results");
+
+     // ✅ DEBUG đúng theo schema output.csv: cleaned_body, sentiment, category
+     for (int i = 0; i < Math.min(3, results.size()); i++) {
+         DataRow r = results.get(i);
+         System.out.println(
+             "SAMPLE[" + i + "] cleaned=" + r.getCleanedBody() +
+             ", sentiment=" + r.getSentiment() +
+             ", category=" + r.getCategory()
+         );
+     }
+
+     // ✅ Normalize: nếu sentiment/category rỗng thì set mặc định để chart không bị 0 data
+     for (DataRow r : results) {
+         if (r.getSentiment() == null || r.getSentiment().trim().isEmpty()) {
+             // nếu DataRow chưa có setter thì bạn làm default ngay lúc parse CSV
+             // r.setSentiment("Neutral");
+         }
+         if (r.getCategory() == null || r.getCategory().trim().isEmpty()) {
+             // r.setCategory("Other");
+         }
+     }
+
+
+        // --- FIX: filter nhẹ lại để không bị 0 rows ---
+        // Chỉ cần có text là giữ lại (sentiment/category có thể null do mapping sai)
         List<DataRow> validResults = results.stream()
-        	    .filter(row -> row.hasValidText())
-        	    .filter(row -> row.getSentiment() != null && !row.getSentiment().isEmpty())
-        	    .collect(Collectors.toList());
-        
-        System.out.println("📋 Filtered to " + validResults.size() + " valid rows (removed " + 
-            (results.size() - validResults.size()) + " empty rows)");
-        
+            .filter(r -> r.getCleanedBody() != null && !r.getCleanedBody().trim().isEmpty())
+            .collect(Collectors.toList());
+
+        System.out.println("📋 Filtered to " + validResults.size() + " rows (removed " +
+            (results.size() - validResults.size()) + " empty-text rows)");
+
         // Store results in filter handler
         filterHandler.setData(validResults);
-        
+
         // Update table
-        System.out.println("📋 Updating table...");
         resultsTable.getItems().clear();
         resultsTable.getItems().addAll(validResults);
         System.out.println("📋 Table now has " + resultsTable.getItems().size() + " items");
-        
-        // Update charts
+
+        // Update charts (tạm thời cứ update, ChartManager sẽ tự log nếu thiếu date)
         chartManager.updateAllCharts(validResults);
-        
-        // Update summary cards
+
+        // Update summary cards (đếm sentiment null sẽ ra 0, nhưng còn hơn là rỗng)
         updateSummaryCards(validResults);
-        
-        // Update status
+
         updateTableStatus("Loaded " + validResults.size() + " records");
-        
-        // Re-enable UI
+
         setUIEnabled(true);
         if (stopBtn != null) stopBtn.setDisable(true);
         if (pauseBtn != null) pauseBtn.setDisable(true);
         progressBar.setProgress(1.0);
-        
-        logToConsole("Analysis completed! Total: " + validResults.size() + " valid records");
+
+        logToConsole("Analysis completed! Total: " + validResults.size() + " records");
     }
+
     
     // ==================== Filter & Search Operations ====================
     
@@ -458,9 +473,10 @@ public class DataAnalysisController {
     
     private void updateSummaryCards(List<DataRow> rows) {
         int total = rows.size();
-        long positive = rows.stream().filter(r -> "Positive".equalsIgnoreCase(r.getSentiment())).count();
-        long neutral = rows.stream().filter(r -> "Neutral".equalsIgnoreCase(r.getSentiment())).count();
-        long negative = rows.stream().filter(r -> "Negative".equalsIgnoreCase(r.getSentiment())).count();
+        long positive = rows.stream().filter(r -> "Positive".equalsIgnoreCase(String.valueOf(r.getSentiment()))).count();
+        long neutral  = rows.stream().filter(r -> "Neutral".equalsIgnoreCase(String.valueOf(r.getSentiment()))).count();
+        long negative = rows.stream().filter(r -> "Negative".equalsIgnoreCase(String.valueOf(r.getSentiment()))).count();
+
         
         if (totalRecordsLabel != null) totalRecordsLabel.setText(UIHelper.formatCount(total));
         if (positiveCountLabel != null) positiveCountLabel.setText(UIHelper.formatCount((int) positive));
@@ -555,6 +571,7 @@ public class DataAnalysisController {
     private void exportToExcelWithStats() {
         exportData("excel", true);
     }
+    
     
     private void exportData(String format, boolean includeStats) {
         List<DataRow> dataToExport = resultsTable.getItems();
