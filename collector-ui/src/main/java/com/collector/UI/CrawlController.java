@@ -62,6 +62,7 @@ public class CrawlController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         System.out.println("[CrawlController] initialize");
+        webView.getEngine().load("https://zoom.earth/places/vietnam/");
 
         // ví dụ: fill sẵn disaster type
         cbDisasterType.getItems().addAll("Storm", "Flood", "Drought", "Earthquake");
@@ -69,10 +70,6 @@ public class CrawlController implements Initializable {
         // mặc định tick YouTube
         cbYoutube.setSelected(true);
     }
-
-    // =========================================================
-    //  HÀM CORE: GIỐNG YoutubeTest nhưng lấy data từ UI
-    // =========================================================
     public void fetchDataNow() {
         System.out.println("[CrawlController] fetchDataNow()");
 
@@ -147,8 +144,7 @@ public class CrawlController implements Initializable {
                     "\n\n✔ Cleaned:\n" + Paths.get("cleaned_"+request.getKeyword()+".csv").toAbsolutePath()
             );
 
-            String q = keywords.trim().replace(" ", "+");
-            webView.getEngine().load("https://www.google.com/search?q=" + q);
+            
         });
         task.setOnFailed(e -> {
             Throwable ex = task.getException();
