@@ -51,7 +51,7 @@ public class CrawlController implements Initializable {
     private final RequestValidator validator = new RequestValidator();
 
     // TODO: tốt nhất để trong file config, tạm thời hard-code giống YoutubeTest
-    private static final String YT_API_KEY = "AIzaSyBOOhH2f8erhQz-R67N5GY6DBJC_vnMMmw";
+    private static final String YT_API_KEY = "AIzaSyCwvTjGfk3jlPJkwxuDuMjrMZ6-JxufQFI";
 
     public CrawlController() {
         CommentFetcher yt = new YoutubeCommentFetcher();

@@ -18,13 +18,19 @@
                     
                     <!-- File selection -->
                     <VBox spacing="10">
-                        <Label text="Select Input File" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+                        <Label text="Select Input File" style="-fx-font-weight: bold; -fx-font-size: 14;-fx-text-fill: #f0f0f0;-fx-font-weight: bold;-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 2, 0.5, 0, 1);"/>
                         
                         <HBox spacing="10" alignment="CENTER_LEFT">
-                            <Label text="Input CSV:" minWidth="80"/>
-                            <TextField fx:id="inputFileField" HBox.hgrow="ALWAYS"/>
-                            <Button fx:id="browseInputBtn" text="Browse..." onAction="#browseInputFile"/>
-                        </HBox>
+    <Label text="Input CSV:" minWidth="80"
+           style="
+               -fx-text-fill: #f0f0f0;
+               -fx-font-weight: bold;
+               -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 2, 0.5, 0, 1);
+           "/>
+    <TextField fx:id="inputFileField" HBox.hgrow="ALWAYS"/>
+    <Button fx:id="browseInputBtn" text="Browse..." onAction="#browseInputFile"/>
+</HBox>
+
                     </VBox>
                     
                     <Separator/>
@@ -45,12 +51,12 @@
                     <!-- Progress -->
                     <VBox spacing="5" VBox.vgrow="ALWAYS">
                         <HBox spacing="10" alignment="CENTER_LEFT">
-                            <Label fx:id="statusLabel" text="Ready" style="-fx-font-weight: bold;"/>
+                            <Label fx:id="statusLabel" text="Ready" style="-fx-font-weight: bold;-fx-text-fill: #f0f0f0;-fx-font-weight: bold;-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 2, 0.5, 0, 1);"/>
                             <Region HBox.hgrow="ALWAYS"/>
                             <Label fx:id="progressPercentLabel" text="0%" style="-fx-font-weight: bold;"/>
                         </HBox>
                         <ProgressBar fx:id="progressBar" progress="0" maxWidth="Infinity"/>
-                        <Label fx:id="progressDetailLabel" text="" style="-fx-font-size: 10;"/>
+                        <Label fx:id="progressDetailLabel" text="" style="-fx-font-size: 10;-fx-text-fill: #f0f0f0;-fx-font-weight: bold;-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.8), 2, 0.5, 0, 1);"/>
                         
                         <!-- Log Area -->
                         <Label text="Log" style="-fx-font-weight: bold; -fx-padding: 10 0 0 0;"/>

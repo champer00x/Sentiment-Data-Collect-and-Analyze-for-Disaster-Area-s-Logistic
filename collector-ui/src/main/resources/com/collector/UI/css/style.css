@@ -233,3 +233,7 @@
 .icon-button:pressed {
     -fx-background-color: #dddddd;
 }
+.label {
+    -fx-text-fill: white;
+}
+
